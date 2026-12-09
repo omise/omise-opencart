@@ -53,7 +53,7 @@ class ModelPaymentOmise extends Model {
     }
 
     public function getOrderId($charge_id) {
-        return $this->db->query("SELECT * FROM `" . DB_PREFIX . "omise_charge` WHERE omise_charge_id = '" . $charge_id. "'");
+        return $this->db->query("SELECT * FROM `" . DB_PREFIX . "omise_charge` WHERE omise_charge_id = '" . $this->db->escape($charge_id) . "'");
     }
 }
 
